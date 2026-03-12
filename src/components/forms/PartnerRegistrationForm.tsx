@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { siteContent } from "@/data/content"
+import { submitPartnerLead } from "@/app/actions/leads"
 
 type FormStatus = "idle" | "submitting" | "success" | "error"
 
@@ -42,10 +43,12 @@ export function PartnerRegistrationForm() {
     e.preventDefault()
     setStatus("submitting")
     try {
-      // Phase 1: Console log + Success (kein Backend noch)
-      console.log("Partner Registration:", formData)
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-      setStatus("success")
+      const result = await submitPartnerLead(formData)
+      if (result.success) {
+        setStatus("success")
+      } else {
+        setStatus("error")
+      }
     } catch {
       setStatus("error")
     }
