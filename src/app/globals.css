@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -45,6 +45,64 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Primary - Teal/Green (Energie, Nachhaltigkeit, Vertrauen) */
+  --color-primary-50: #effefa;
+  --color-primary-100: #c8fff2;
+  --color-primary-200: #91ffe5;
+  --color-primary-300: #52f5d3;
+  --color-primary-400: #1ee0bc;
+  --color-primary-500: #05c4a4;
+  --color-primary-600: #009e87;
+  --color-primary-700: #007e6d;
+  --color-primary-800: #036358;
+  --color-primary-900: #075249;
+  --color-primary-950: #00332e;
+
+  /* Secondary - Slate/Dunkelblau (Professionalitaet) */
+  --color-secondary-50: #f6f7f9;
+  --color-secondary-100: #eceef2;
+  --color-secondary-200: #d4d9e3;
+  --color-secondary-300: #afb8ca;
+  --color-secondary-400: #8491ac;
+  --color-secondary-500: #657493;
+  --color-secondary-600: #505d7a;
+  --color-secondary-700: #424c63;
+  --color-secondary-800: #394154;
+  --color-secondary-900: #1e2433;
+  --color-secondary-950: #141925;
+
+  /* Accent - Amber/Gold (Aufmerksamkeit, Wert) */
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+
+  /* Success - Green */
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+
+  /* Neutral - Grau */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+
+  /* Hintergrundfarben */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8fafb;
+  --color-bg-dark: #1e2433;
+  --color-bg-card: #ffffff;
+
+  /* PV Energy Colors */
+  --color-solar-glow: rgba(251, 191, 36, 0.15);
+  --color-energy-pulse: rgba(5, 196, 164, 0.3);
+  --color-panel-grid: rgba(5, 196, 164, 0.07);
 }
 
 :root {
@@ -82,38 +140,27 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* Smooth Scroll for Anchor Links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-neutral-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-400);
 }
 
 @layer base {
@@ -122,8 +169,5 @@
   }
   body {
     @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
   }
 }
